@@ -1,0 +1,44 @@
+Test customers: 1409   threshold: 0.379
+Caught churners (TP): 251   Missed churners (FN): 123
+Correct stayers (TN): 834   False alarms (FP): 201
+Precision: 0.56   Recall: 0.67
+
+--- By contract ---
+                customers  actual_churn_rate  predicted_churn_rate  error_rate
+contract                                                                      
+Month-to-month        773               0.43                  0.58        0.36
+One year              300               0.12                  0.02        0.12
+Two year              336               0.03                  0.00        0.03
+
+--- By internet_service ---
+                  customers  actual_churn_rate  predicted_churn_rate  error_rate
+internet_service                                                                
+DSL                     484               0.20                  0.17        0.21
+Fiber optic             613               0.41                  0.61        0.32
+No                      312               0.08                  0.00        0.08
+
+--- By payment_method ---
+                           customers  actual_churn_rate  predicted_churn_rate  error_rate
+payment_method                                                                           
+Bank transfer (automatic)        300               0.19                  0.17        0.16
+Credit card (automatic)          309               0.17                  0.15        0.16
+Electronic check                 474               0.43                  0.63        0.33
+Mailed check                     326               0.18                  0.17        0.21
+
+--- By tech_support ---
+                     customers  actual_churn_rate  predicted_churn_rate  error_rate
+tech_support                                                                       
+No                         702               0.41                  0.56        0.32
+No internet service        312               0.08                  0.00        0.08
+Yes                        395               0.15                  0.14        0.19
+
+--- 8 most confident wrong predictions ---
+      tenure_months  monthly_charges_usd  contract internet_service             payment_method         tech_support paperless_billing  actual   prob  pred
+4513             72                92.45  Two year              DSL    Credit card (automatic)                  Yes                No       1  0.010     0
+4386             55                57.55  Two year              DSL  Bank transfer (automatic)                  Yes                No       1  0.013     0
+6945             70                98.30  Two year      Fiber optic  Bank transfer (automatic)                   No                No       1  0.036     0
+3694             67               108.75  Two year      Fiber optic    Credit card (automatic)                  Yes               Yes       1  0.042     0
+5086             45                20.40  One year               No           Electronic check  No internet service               Yes       1  0.049     0
+2894             48                60.35  One year              DSL    Credit card (automatic)                  Yes               Yes       1  0.054     0
+5884             46                59.90  One year              DSL  Bank transfer (automatic)                  Yes               Yes       1  0.058     0
+6537             70               115.65  One year      Fiber optic    Credit card (automatic)                  Yes                No       1  0.060     0

@@ -1,0 +1,22 @@
+{
+  "version": "churn-lr-1",
+  "features": [
+    "tenure_months",
+    "monthly_charges_usd",
+    "contract",
+    "internet_service",
+    "payment_method",
+    "tech_support",
+    "paperless_billing"
+  ],
+  "threshold": 0.37879900786932136,
+  "trained_at": "2026-12-26T14:50:11.149960+00:00",
+  "sklearn_version": "1.10.0",
+  "metrics": {
+    "test_roc_auc": 0.8333850009041823,
+    "test_pr_auc": 0.6291476719651103,
+    "baseline_pr_auc": 0.2654364797728886
+  },
+  "data_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "model_sha256": "f74eff74cfd5c07111cd5f9702c608f2ad7583c94ecb9d4b04c9223f7c20223e"
+}
