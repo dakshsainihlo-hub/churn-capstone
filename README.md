@@ -4,7 +4,7 @@ A small end-to-end machine learning project: train a churn model, serve it throu
 
 > **Portfolio demo on public sample data.** The data describes a fictional telecom company (IBM sample dataset). The model is not validated for real business decisions.
 
-**Live demo:** _not deployed yet_
+**Live demo:** https://churn-capstone-api.onrender.com/docs (free hosting: the first request after idle can take about a minute to wake up)
 
 ## Results
 
