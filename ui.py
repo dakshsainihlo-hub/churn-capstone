@@ -46,19 +46,23 @@ if submitted:
         "paperless_billing": paperless,
     }
     try:
-        r = requests.post(f"{API_URL}/predict", json=payload, timeout=10)
+        r = requests.post(f"{API_URL}/predict", json=payload, timeout=60)
     except requests.exceptions.ConnectionError:
         st.error("Cannot reach the API. Is it running?")
     except requests.exceptions.Timeout:
-        st.error("The API took too long to answer.")
+                st.error("The API took too long. It runs on free hosting and may be waking up. Wait 30 seconds and press Predict again.")
     else:
         if r.status_code == 200:
             result = r.json()
             st.metric("Churn probability", f"{result['churn_probability']:.0%}")
             if result["prediction"] == 1:
-                st.warning("Predicted to churn (above the decision threshold).")
+                st.warning("Predicted to churn: the probability is above the model's cut-off.")
             else:
-                st.success("Predicted to stay (below the decision threshold).")
+                st.success("Predicted to stay: the probability is below the model's cut-off.")
+            st.caption(
+                "The cut-off is about 38%, not 50%. The model is tuned to catch more "
+                "churners, which means more false alarms."
+            )
             st.caption(f"Model version: {result['model_version']}")
         elif r.status_code == 422:
             st.error("The API rejected the input:")
